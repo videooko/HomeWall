@@ -121,6 +121,13 @@
                 android:text="@string/label_hide_ha_header"
                 android:textColor="@color/hw_text" />
 
+            <CheckBox
+                android:id="@+id/cbShowBatteryOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/label_show_battery_overlay"
+                android:textColor="@color/hw_text" />
+
             <EditText
                 android:id="@+id/etAutoReloadIdleMin"
                 android:layout_width="match_parent"

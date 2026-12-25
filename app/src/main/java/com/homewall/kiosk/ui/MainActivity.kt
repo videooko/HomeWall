@@ -100,6 +100,7 @@ class MainActivity : AppCompatActivity(), KioskBus.UiActions {
                 reloadPage()
             }
 
+            updateBatteryBadge()
             handler.postDelayed(this, 1000L)
         }
     }
@@ -135,6 +136,8 @@ class MainActivity : AppCompatActivity(), KioskBus.UiActions {
         super.onResume()
         KioskBus.ui = this
         KioskState.foregroundApp = packageName
+        DeviceTelemetry.refreshBatteryNow(this)
+        updateBatteryBadge()
         applyFullscreen()
         handler.removeCallbacks(idleTicker)
         handler.postDelayed(idleTicker, 1000L)
@@ -526,6 +529,23 @@ class MainActivity : AppCompatActivity(), KioskBus.UiActions {
         }
     }
 
+    private fun updateBatteryBadge() {
+        if (!prefs.showBatteryOverlay) {
+            binding.tvBatteryBadge.visibility = View.GONE
+            return
+        }
+        val level = KioskState.batteryLevel
+        val plugged = KioskState.batteryPlugged
+        binding.tvBatteryBadge.text = if (plugged) "⚡ $level%" else "$level%"
+        val color = when {
+            plugged || level > 40 -> 0xFF66BB6A.toInt()
+            level > 20 -> 0xFFFFA726.toInt()
+            else -> 0xFFEF5350.toInt()
+        }
+        binding.tvBatteryBadge.setTextColor(color)
+        binding.tvBatteryBadge.visibility = View.VISIBLE
+    }
+
     override fun applySettings() {
         handler.post {
             KioskState.kioskLocked = prefs.kioskMode
@@ -537,6 +557,7 @@ class MainActivity : AppCompatActivity(), KioskBus.UiActions {
             setWindowBrightness(if (KioskState.isInScreensaver) prefs.screensaverBrightness else prefs.screenBrightness)
             applyFullscreen()
             injectHaKioskStyle()
+            updateBatteryBadge()
         }
     }
 }

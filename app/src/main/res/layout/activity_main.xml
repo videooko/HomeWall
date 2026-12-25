@@ -10,6 +10,23 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
+    <!-- Subtle floating battery indicator in top-right corner -->
+    <TextView
+        android:id="@+id/tvBatteryBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="8dp"
+        android:background="@drawable/bg_battery_badge"
+        android:clickable="false"
+        android:focusable="false"
+        android:paddingHorizontal="9dp"
+        android:paddingVertical="3dp"
+        android:textColor="@color/hw_ok"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
     <!-- Welcome screen shown before Start URL is configured -->
     <LinearLayout
         android:id="@+id/welcomeOverlay"

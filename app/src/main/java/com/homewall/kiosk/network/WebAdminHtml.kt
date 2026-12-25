@@ -134,6 +134,7 @@ object WebAdminHtml {
       <label class="chk"><input id="c_proximityWakeEnabled" type="checkbox"> Proximity Sensor Wake</label>
       <label class="chk"><input id="c_autoReloadOnReconnect" type="checkbox"> Auto-reload on Reconnect</label>
       <label class="chk"><input id="c_hideHaHeader" type="checkbox"> Hide HA Header &amp; Sidebar</label>
+      <label class="chk"><input id="c_showBatteryOverlay" type="checkbox"> Show Battery Badge</label>
       <label class="chk"><input id="c_mqttEnabled" type="checkbox"> MQTT Auto-Discovery</label>
     </div>
     <div class="inline">
@@ -146,7 +147,7 @@ object WebAdminHtml {
 <script>
 let pwd = localStorage.getItem('hw_pwd') || '';
 const textFields = ['startURL','deviceName','screenBrightness','screensaverBrightness','timeToScreensaverV2','timeToScreenOffV2','motionSensitivity','motionIntervalMs','mqttBrokerUrl','mqttBrokerPort','mqttBrokerUsername','mqttBaseTopic'];
-const boolFields = ['kioskMode','keepScreenOn','screensaverShowClock','motionDetection','proximityWakeEnabled','autoReloadOnReconnect','hideHaHeader','mqttEnabled'];
+const boolFields = ['kioskMode','keepScreenOn','screensaverShowClock','motionDetection','proximityWakeEnabled','autoReloadOnReconnect','hideHaHeader','showBatteryOverlay','mqttEnabled'];
 
 function toast(msg) {
   const el = document.getElementById('toast');
