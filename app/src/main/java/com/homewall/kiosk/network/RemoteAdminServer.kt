@@ -8,6 +8,7 @@ import com.homewall.kiosk.core.KioskBus
 import com.homewall.kiosk.core.KioskState
 import fi.iki.elonen.NanoHTTPD
 import org.json.JSONObject
+import java.nio.charset.StandardCharsets
 
 /**
  * Embedded HTTP server providing:
@@ -97,10 +98,16 @@ class RemoteAdminServer(
                     okJson("URL loaded")
                 } else errorJsonObj("Missing URL")
             }
+            "volume" -> {
+                val level = json.optString("level").toIntOrNull() ?: 80
+                KioskBus.service?.setAudioVolume(level, null)
+                okJson("Volume set to $level%")
+            }
             "tts" -> {
                 val text = json.optString("text", "")
-                KioskBus.service?.speak(text, json.optString("locale").ifEmpty { null }, false)
-                okJson("Speaking")
+                val locale = json.optString("locale").ifEmpty { null }
+                val msg = KioskBus.service?.speak(text, locale, false) ?: "Error: Service unavailable"
+                if (msg.startsWith("Error:")) errorJsonObj(msg) else okJson(msg)
             }
             else -> errorJsonObj("Unknown action: $cmd")
         }
@@ -182,8 +189,8 @@ class RemoteAdminServer(
                 val text = params["text"] ?: ""
                 val locale = params["locale"]
                 val queue = params["queue"] == "1" || params["queue"].equals("true", true)
-                KioskBus.service?.speak(text, locale, queue)
-                jsonOk(okJson("Speaking"))
+                val msg = KioskBus.service?.speak(text, locale, queue) ?: "Error: Service unavailable"
+                jsonOk(if (msg.startsWith("Error:")) errorJsonObj(msg) else okJson(msg))
             }
             "stopTextToSpeech" -> { KioskBus.service?.stopSpeech(); jsonOk(okJson("TTS stopped")) }
             "playSound" -> {
@@ -221,9 +228,17 @@ class RemoteAdminServer(
     }
 
     private fun readJsonBody(session: IHTTPSession): JSONObject {
-        val files = mutableMapOf<String, String>()
-        session.parseBody(files)
-        val raw = files["postData"] ?: "{}"
+        val len = session.headers["content-length"]?.toIntOrNull() ?: 0
+        if (len <= 0) return JSONObject()
+        val buf = ByteArray(len)
+        val input = session.inputStream
+        var readTotal = 0
+        while (readTotal < len) {
+            val n = input.read(buf, readTotal, len - readTotal)
+            if (n <= 0) break
+            readTotal += n
+        }
+        val raw = String(buf, 0, readTotal, StandardCharsets.UTF_8)
         return if (raw.isBlank()) JSONObject() else JSONObject(raw)
     }
 

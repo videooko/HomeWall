@@ -25,7 +25,7 @@ object KioskBus {
 
     interface ServiceActions {
         fun reloadConfig()
-        fun speak(text: String, locale: String?, queue: Boolean)
+        fun speak(text: String, locale: String?, queue: Boolean): String
         fun stopSpeech()
         fun playSound(url: String, stream: Int?)
         fun stopSound()

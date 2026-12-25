@@ -131,8 +131,8 @@ class KioskForegroundService : Service(), KioskBus.ServiceActions {
         updateNotification()
     }
 
-    override fun speak(text: String, locale: String?, queue: Boolean) {
-        audioController.speak(text, locale, queue)
+    override fun speak(text: String, locale: String?, queue: Boolean): String {
+        return audioController.speak(text, locale, queue)
     }
 
     override fun stopSpeech() {

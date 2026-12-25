@@ -94,8 +94,11 @@ object WebAdminHtml {
       <button class="danger" onclick="act('restartApp')">Restart App</button>
     </div>
     <div class="inline">
-      <label style="flex:1">Brightness (<span id="brVal">180</span>)
+      <label style="flex:1"><span>Brightness (<b id="brVal">180</b>)</span>
         <input id="brRange" type="range" min="0" max="255" value="180" oninput="document.getElementById('brVal').textContent=this.value" onchange="act('brightness',{value:this.value})">
+      </label>
+      <label style="flex:1"><span>Volume (<b id="volVal">80</b>%)</span>
+        <input id="volRange" type="range" min="0" max="100" value="80" oninput="document.getElementById('volVal').textContent=this.value" onchange="act('volume',{level:this.value})">
       </label>
     </div>
     <div class="inline">
@@ -104,7 +107,14 @@ object WebAdminHtml {
     </div>
     <div class="inline">
       <input id="ttsInput" type="text" placeholder="Say something via tablet speaker...">
-      <button onclick="act('tts',{text:document.getElementById('ttsInput').value})">Speak TTS</button>
+      <select id="ttsLocale" style="background:var(--alt);color:var(--text);border:1px solid #30404e;border-radius:8px;padding:8px 10px;font-size:13px;">
+        <option value="">Auto</option>
+        <option value="uk-UA">uk-UA</option>
+        <option value="en-US">en-US</option>
+        <option value="pl-PL">pl-PL</option>
+        <option value="de-DE">de-DE</option>
+      </select>
+      <button onclick="act('tts',{text:document.getElementById('ttsInput').value,locale:document.getElementById('ttsLocale').value})">Speak TTS</button>
     </div>
   </section>
 
@@ -154,7 +164,7 @@ function toast(msg) {
   el.textContent = msg; el.style.display = 'block';
   setTimeout(() => el.style.display = 'none', 2600);
 }
-function authHeaders() { return { 'Content-Type':'application/json', 'X-Password': pwd }; }
+function authHeaders() { return { 'Content-Type':'application/json; charset=utf-8', 'X-Password': pwd }; }
 
 async function doLogin() {
   pwd = document.getElementById('pwdInput').value;

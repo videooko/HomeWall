@@ -4,6 +4,7 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.MediaPlayer
+import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.util.Log
 import java.util.Locale
@@ -14,28 +15,97 @@ class AudioTtsController(context: Context) : TextToSpeech.OnInitListener {
     private val appContext = context.applicationContext
     private val audioManager = appContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private var tts: TextToSpeech? = TextToSpeech(appContext, this)
-    private var ttsReady = false
+    @Volatile private var ttsReady = false
+    @Volatile private var currentLocaleTag: String = ""
     private var mediaPlayer: MediaPlayer? = null
 
     override fun onInit(status: Int) {
         ttsReady = status == TextToSpeech.SUCCESS
         if (!ttsReady) {
-            Log.w(TAG, "TTS initialization failed with status=$status")
+            Log.e(TAG, "TTS initialization failed with status=$status")
+            return
+        }
+        val engine = tts ?: return
+        try {
+            engine.setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .build()
+            )
+            val defaultLocale = Locale.getDefault()
+            val langRes = engine.setLanguage(defaultLocale)
+            currentLocaleTag = defaultLocale.toLanguageTag()
+            val avail = try {
+                engine.availableLanguages?.map { it.toLanguageTag() }?.sorted()?.take(15)?.joinToString(",")
+            } catch (_: Exception) {
+                "unknown"
+            }
+            Log.i(TAG, "TTS ready: defaultEngine=${engine.defaultEngine} defaultLocale=$currentLocaleTag langRes=$langRes sampleLangs=$avail")
+        } catch (e: Exception) {
+            Log.w(TAG, "TTS post-init setup error", e)
         }
     }
 
-    fun speak(text: String, localeTag: String? = null, queue: Boolean = false) {
-        val engine = tts ?: return
-        if (!ttsReady || text.isBlank()) return
-        try {
-            if (!localeTag.isNullOrBlank()) {
-                val locale = Locale.forLanguageTag(localeTag.replace('_', '-'))
-                engine.language = locale
+    fun getTtsStatus(): String {
+        return if (ttsReady) {
+            if (currentLocaleTag.isNotEmpty()) "ready ($currentLocaleTag)" else "ready"
+        } else {
+            "not_ready"
+        }
+    }
+
+    fun speak(text: String, localeTag: String? = null, queue: Boolean = false): String {
+        if (text.isBlank()) return "Error: Empty text"
+        var engine = tts
+        if (engine == null || !ttsReady) {
+            Log.w(TAG, "TTS not ready when speak() called; attempting re-init")
+            try {
+                tts?.shutdown()
+            } catch (_: Exception) {
             }
+            tts = TextToSpeech(appContext, this)
+            return "Error: TTS engine not ready"
+        }
+        return try {
+            val requested = if (!localeTag.isNullOrBlank()) {
+                Locale.forLanguageTag(localeTag.replace('_', '-'))
+            } else {
+                Locale.getDefault()
+            }
+            var actual = requested
+            var res = engine.setLanguage(requested)
+            if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+                Log.w(TAG, "TTS locale ${requested.toLanguageTag()} unavailable (res=$res), trying fallback")
+                val fallback = if (requested != Locale.getDefault()) Locale.getDefault() else Locale.US
+                res = engine.setLanguage(fallback)
+                actual = fallback
+                if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+                    res = engine.setLanguage(Locale.US)
+                    actual = Locale.US
+                }
+            }
+            if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+                Log.e(TAG, "Missing TTS voice data for ${requested.toLanguageTag()} (res=$res)")
+                return "Error: Missing TTS voice data for ${requested.toLanguageTag()}"
+            }
+            currentLocaleTag = actual.toLanguageTag()
+
             val mode = if (queue) TextToSpeech.QUEUE_ADD else TextToSpeech.QUEUE_FLUSH
-            engine.speak(text, mode, null, UUID.randomUUID().toString())
+            val params = Bundle().apply {
+                putInt(TextToSpeech.Engine.KEY_PARAM_STREAM, AudioManager.STREAM_MUSIC)
+                putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1.0f)
+            }
+            val rc = engine.speak(text, mode, params, UUID.randomUUID().toString())
+            Log.i(TAG, "TTS speak(text=\"$text\", locale=${actual.toLanguageTag()}, queue=$queue) -> rc=$rc")
+            if (rc == TextToSpeech.SUCCESS) {
+                "Speaking (${actual.toLanguageTag()})"
+            } else {
+                "Error: TTS speak failed ($rc)"
+            }
         } catch (e: Exception) {
-            Log.w(TAG, "TTS speak error", e)
+            Log.e(TAG, "TTS speak error", e)
+            "Error: ${e.message ?: "TTS error"}"
         }
     }
 
@@ -95,6 +165,7 @@ class AudioTtsController(context: Context) : TextToSpeech.OnInitListener {
             val max = audioManager.getStreamMaxVolume(streamType)
             val target = ((levelPercent.coerceIn(0, 100) * max) / 100f).toInt().coerceIn(0, max)
             audioManager.setStreamVolume(streamType, target, 0)
+            Log.i(TAG, "Volume set to $levelPercent% ($target/$max) on stream $streamType")
         } catch (e: Exception) {
             Log.w(TAG, "Failed setting audio volume", e)
         }
