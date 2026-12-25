@@ -168,11 +168,25 @@ class KioskForegroundService : Service(), KioskBus.ServiceActions {
 
     private fun onMotionOrProximityWake() {
         val now = System.currentTimeMillis()
+        val wasScreenOn = KioskState.screenOn
         KioskState.lastMotionTimestamp = now
         KioskState.motionActive = true
         powerController.wakeScreen()
         mainHandler.post {
             KioskBus.ui?.screenOn()
+            if (!wasScreenOn) {
+                try {
+                    val launch = Intent(this, MainActivity::class.java).apply {
+                        addFlags(
+                            Intent.FLAG_ACTIVITY_NEW_TASK or
+                                Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or
+                                Intent.FLAG_ACTIVITY_SINGLE_TOP
+                        )
+                    }
+                    startActivity(launch)
+                } catch (_: Exception) {
+                }
+            }
         }
         if (now - lastMotionPublishMs > 1500L) {
             lastMotionPublishMs = now

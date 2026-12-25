@@ -3,6 +3,7 @@ package com.homewall.kiosk.ui
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.AlertDialog
+import android.app.KeyguardManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -107,6 +108,7 @@ class MainActivity : AppCompatActivity(), KioskBus.UiActions {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        configureShowOverLockScreen(dismissKeyguard = true)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -130,6 +132,12 @@ class MainActivity : AppCompatActivity(), KioskBus.UiActions {
         } else {
             loadUrl(prefs.startUrl)
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        configureShowOverLockScreen(dismissKeyguard = true)
+        applyFullscreen()
     }
 
     override fun onResume() {
@@ -434,8 +442,26 @@ class MainActivity : AppCompatActivity(), KioskBus.UiActions {
         }
     }
 
+    @Suppress("DEPRECATION")
+    private fun configureShowOverLockScreen(dismissKeyguard: Boolean) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+            if (dismissKeyguard) {
+                val km = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+                km?.requestDismissKeyguard(this, null)
+            }
+        }
+        window.addFlags(
+            WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
+                or WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD
+                or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
+        )
+    }
+
     override fun screenOn() {
         handler.post {
+            configureShowOverLockScreen(dismissKeyguard = true)
             powerController.wakeScreen()
             KioskState.screenOn = true
             KioskState.isInScreensaver = false
