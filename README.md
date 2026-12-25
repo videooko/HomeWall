@@ -1,5 +1,9 @@
 # HomeWall
 
+[![Build HomeWall APK](https://github.com/videooko/HomeWall/actions/workflows/build.yml/badge.svg)](https://github.com/videooko/HomeWall/actions/workflows/build.yml)
+[![Latest Release](https://img.shields.io/github/v/release/videooko/HomeWall)](https://github.com/videooko/HomeWall/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Free, lightweight, open-source (MIT) native Kotlin Android kiosk app for Home Assistant wall tablets.**
 
 Designed as a zero-cost, full-control alternative to Fully Kiosk Browser — optimized to run smoothly even on older tablets starting from **Android 7.0 (SDK 24)** up to **Android 15/16**.
@@ -11,6 +15,7 @@ Designed as a zero-cost, full-control alternative to Fully Kiosk Browser — opt
 ## Features
 
 - **Native Kotlin + WebView** — tiny footprint, no React Native / Flutter overhead, hardware-accelerated rendering, full WebSocket/DOM Storage support, automatic reload on Wi-Fi reconnect or idle schedule, clean offline error screen.
+- **Built-in Hide HA Header & Sidebar (No HACS Needed)** — one toggle cleanly hides Home Assistant's top bar and left navigation drawer directly via Shadow-DOM CSS injection (controllable from tablet settings, Web Admin UI, REST API `hideHaHeader`, and MQTT switch).
 - **Kiosk Lockdown** — Immersive sticky fullscreen, optional default Home Launcher, auto-launch on boot, Back-button lock, PIN-protected settings & exit (swipe from left edge or tap top-left corner 7 times).
 - **Dual Home Assistant Integration (Zero Custom Plugins Required)**
   1. **Official `Fully Kiosk Browser` Integration Compatible (`:2323`)** — built-in HTTP REST API (`deviceInfo`, `listSettings`, `setStringSetting`, `setBooleanSetting`, `screenOn`, `screenOff`, `startScreensaver`, `stopScreensaver`, `loadURL`, `textToSpeech`, `playSound`, `setAudioVolume`, `lockKiosk`, `unlockKiosk`, `getCamshot`, etc.).

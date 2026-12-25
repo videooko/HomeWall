@@ -23,6 +23,7 @@ import android.view.View
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
+import android.webkit.CookieManager
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
@@ -37,6 +38,7 @@ import androidx.core.content.ContextCompat
 import com.homewall.kiosk.R
 import com.homewall.kiosk.config.KioskPreferences
 import com.homewall.kiosk.core.DeviceTelemetry
+import com.homewall.kiosk.core.HaKioskInjector
 import com.homewall.kiosk.core.KioskBus
 import com.homewall.kiosk.core.KioskState
 import com.homewall.kiosk.core.ScreenPowerController
@@ -143,6 +145,7 @@ class MainActivity : AppCompatActivity(), KioskBus.UiActions {
 
     override fun onPause() {
         handler.removeCallbacks(idleTicker)
+        try { CookieManager.getInstance().flush() } catch (_: Exception) {}
         super.onPause()
     }
 
@@ -204,6 +207,7 @@ class MainActivity : AppCompatActivity(), KioskBus.UiActions {
         ws.setSupportZoom(false)
         ws.builtInZoomControls = false
 
+        try { CookieManager.getInstance().setAcceptCookie(true) } catch (_: Exception) {}
         binding.webView.webChromeClient = WebChromeClient()
         binding.webView.webViewClient = object : WebViewClient() {
             override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
@@ -211,6 +215,21 @@ class MainActivity : AppCompatActivity(), KioskBus.UiActions {
                 if (!url.isNullOrBlank()) {
                     KioskState.currentPage = url
                 }
+            }
+
+            override fun onPageCommitVisible(view: WebView?, url: String?) {
+                if (!url.isNullOrBlank()) {
+                    KioskState.currentPage = url
+                }
+                injectHaKioskStyle()
+            }
+
+            override fun doUpdateVisitedHistory(view: WebView?, url: String?, isReload: Boolean) {
+                if (!url.isNullOrBlank() && KioskState.currentPage != url) {
+                    KioskState.currentPage = url
+                    KioskBus.service?.publishStateNow()
+                }
+                injectHaKioskStyle()
             }
 
             override fun onPageFinished(view: WebView?, url: String?) {
@@ -222,6 +241,7 @@ class MainActivity : AppCompatActivity(), KioskBus.UiActions {
                     KioskState.currentPage = url
                     KioskBus.service?.publishStateNow()
                 }
+                injectHaKioskStyle()
             }
 
             override fun onReceivedError(
@@ -496,6 +516,16 @@ class MainActivity : AppCompatActivity(), KioskBus.UiActions {
         }
     }
 
+    private fun injectHaKioskStyle() {
+        handler.post {
+            try {
+                val script = HaKioskInjector.buildInjectionScript(prefs.hideHaHeader)
+                binding.webView.evaluateJavascript(script, null)
+            } catch (_: Exception) {
+            }
+        }
+    }
+
     override fun applySettings() {
         handler.post {
             KioskState.kioskLocked = prefs.kioskMode
@@ -506,6 +536,7 @@ class MainActivity : AppCompatActivity(), KioskBus.UiActions {
             }
             setWindowBrightness(if (KioskState.isInScreensaver) prefs.screensaverBrightness else prefs.screenBrightness)
             applyFullscreen()
+            injectHaKioskStyle()
         }
     }
 }

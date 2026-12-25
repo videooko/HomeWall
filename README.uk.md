@@ -1,5 +1,9 @@
 # HomeWall
 
+[![Build HomeWall APK](https://github.com/videooko/HomeWall/actions/workflows/build.yml/badge.svg)](https://github.com/videooko/HomeWall/actions/workflows/build.yml)
+[![Latest Release](https://img.shields.io/github/v/release/videooko/HomeWall)](https://github.com/videooko/HomeWall/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Безкоштовний, легкий, open-source (MIT) нативний Kotlin-додаток для настінних планшетів Home Assistant.**
 
 Створений як повністю відкрита й безкоштовна альтернатива **Fully Kiosk Browser** — оптимізований для стабільної роботи навіть на старих планшетах починаючи з **Android 7.0 (SDK 24)** до **Android 15/16**.
@@ -11,6 +15,7 @@
 ## Можливості
 
 - **100% нативний Kotlin + WebView** — мінімальний розмір APK та витрата ОЗП, апаратне прискорення, WebSocket/DOM Storage, автооновлення при відновленні Wi-Fi або за таймером, чистий екран помилки замість білого екрана.
+- **Вбудоване приховування шапки та бокового меню Home Assistant (без HACS)** — одним перемикачем ховає верхню панель і ліве меню всередині Home Assistant прямо через Shadow-DOM CSS-ін’єкцію (працює з налаштувань планшета, веб-адмінки, REST API `hideHaHeader` та MQTT-перемикача).
 - **Режим кіоску (Lockdown)** — повноекранний Immersive-режим, запуск замість головного екрана (Launcher), автозапуск після перезавантаження, блокування кнопки «Назад», PIN-код на налаштування та вихід (свайп з лівого краю або 7 тапів у лівий верхній кут).
 - **Два способи інтеграції з Home Assistant (без HACS-плагінів):**
   1. **Офіційна інтеграція `Fully Kiosk Browser` (`:2323`)** — вбудований HTTP REST API, сумісний із HA (`deviceInfo`, `listSettings`, `setStringSetting`, `setBooleanSetting`, `screenOn`, `screenOff`, `startScreensaver`, `stopScreensaver`, `loadURL`, `textToSpeech`, `playSound`, `setAudioVolume`, `lockKiosk`, `unlockKiosk`, `getCamshot`).

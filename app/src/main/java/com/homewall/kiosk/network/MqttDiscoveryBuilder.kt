@@ -161,6 +161,7 @@ object MqttDiscoveryBuilder {
         addSwitch("screensaver", "Screensaver", "{{ 'ON' if value_json.screensaver else 'OFF' }}", "$cmdPrefix/screensaver", "mdi:monitor-shimmer")
         addSwitch("motion_detection", "Motion Detection", "{{ 'ON' if value_json.motion_detection else 'OFF' }}", "$cmdPrefix/motion_detection", "mdi:motion-sensor")
         addSwitch("kiosk_lock", "Kiosk Lock", "{{ 'ON' if value_json.kiosk_mode else 'OFF' }}", "$cmdPrefix/kiosk_lock", "mdi:lock")
+        addSwitch("hide_ha_header", "Hide HA Header", "{{ 'ON' if value_json.hide_ha_header else 'OFF' }}", "$cmdPrefix/hide_ha_header", "mdi:dock-top")
 
         // Numbers
         addNumber("screen_brightness", "Screen Brightness", "{{ value_json.screen_brightness }}", "$cmdPrefix/screen_brightness", 0, 255)

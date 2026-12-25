@@ -114,6 +114,13 @@
                 android:text="@string/label_auto_reload_reconnect"
                 android:textColor="@color/hw_text" />
 
+            <CheckBox
+                android:id="@+id/cbHideHaHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/label_hide_ha_header"
+                android:textColor="@color/hw_text" />
+
             <EditText
                 android:id="@+id/etAutoReloadIdleMin"
                 android:layout_width="match_parent"

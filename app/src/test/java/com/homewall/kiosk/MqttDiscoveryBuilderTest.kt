@@ -28,6 +28,7 @@ class MqttDiscoveryBuilderTest {
         assertTrue(topics.contains("homeassistant/sensor/homewall_abcd1234ef567890/battery/config"))
         assertTrue(topics.contains("homeassistant/binary_sensor/homewall_abcd1234ef567890/motion/config"))
         assertTrue(topics.contains("homeassistant/switch/homewall_abcd1234ef567890/screen/config"))
+        assertTrue(topics.contains("homeassistant/switch/homewall_abcd1234ef567890/hide_ha_header/config"))
         assertTrue(topics.contains("homeassistant/number/homewall_abcd1234ef567890/screen_brightness/config"))
         assertTrue(topics.contains("homeassistant/button/homewall_abcd1234ef567890/reload/config"))
         assertTrue(topics.contains("homeassistant/text/homewall_abcd1234ef567890/tts/config"))

@@ -33,6 +33,7 @@
     <string name="hint_start_url">Стартовий URL (напр. http://192.168.1.10:8123)</string>
     <string name="hint_device_name">Назва пристрою</string>
     <string name="label_auto_reload_reconnect">Автооновлення при відновленні Wi-Fi</string>
+    <string name="label_hide_ha_header">Приховувати шапку і бокове меню Home Assistant (без HACS)</string>
     <string name="hint_auto_reload_idle">Періодичне оновлення (хвилини, 0 = вимк.)</string>
 
     <string name="section_kiosk">Кіоск і блокування</string>

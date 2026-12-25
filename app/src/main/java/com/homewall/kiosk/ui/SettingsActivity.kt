@@ -62,6 +62,7 @@ class SettingsActivity : AppCompatActivity() {
         binding.etStartUrl.setText(prefs.startUrl)
         binding.etDeviceName.setText(prefs.deviceName)
         binding.cbAutoReloadReconnect.isChecked = prefs.autoReloadOnReconnect
+        binding.cbHideHaHeader.isChecked = prefs.hideHaHeader
         binding.etAutoReloadIdleMin.setText(prefs.autoReloadIdleMinutes.toString())
 
         binding.cbKioskMode.isChecked = prefs.kioskMode
@@ -97,6 +98,7 @@ class SettingsActivity : AppCompatActivity() {
         prefs.startUrl = binding.etStartUrl.text.toString()
         prefs.deviceName = binding.etDeviceName.text.toString()
         prefs.autoReloadOnReconnect = binding.cbAutoReloadReconnect.isChecked
+        prefs.hideHaHeader = binding.cbHideHaHeader.isChecked
         prefs.autoReloadIdleMinutes = binding.etAutoReloadIdleMin.text.toString().toIntOrNull() ?: 0
 
         prefs.kioskMode = binding.cbKioskMode.isChecked

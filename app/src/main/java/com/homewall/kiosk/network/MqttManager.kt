@@ -128,6 +128,7 @@ class MqttManager(
             put("motion", snap.motionDetected)
             put("motion_detection", prefs.motionDetectionEnabled)
             put("kiosk_mode", snap.kioskLocked)
+            put("hide_ha_header", prefs.hideHaHeader)
             put("screen_brightness", prefs.screenBrightness)
             put("screen_off_timeout", prefs.timeToScreenOffSec)
             put("screensaver_timeout", prefs.timeToScreensaverSec)
@@ -161,6 +162,10 @@ class MqttManager(
             "kiosk_lock" -> {
                 prefs.kioskMode = on
                 KioskBus.ui?.setKioskLocked(on)
+            }
+            "hide_ha_header" -> {
+                prefs.hideHaHeader = on
+                KioskBus.ui?.applySettings()
             }
             "screen_brightness" -> payload.toDoubleOrNull()?.toInt()?.let {
                 prefs.screenBrightness = it

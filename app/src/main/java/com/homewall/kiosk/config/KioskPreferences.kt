@@ -52,6 +52,10 @@ class KioskPreferences(context: Context) {
         get() = prefs.getInt(KEY_AUTO_RELOAD_IDLE_MIN, 0)
         set(value) = prefs.edit().putInt(KEY_AUTO_RELOAD_IDLE_MIN, value.coerceAtLeast(0)).apply()
 
+    var hideHaHeader: Boolean
+        get() = prefs.getBoolean(KEY_HIDE_HA_HEADER, false)
+        set(value) = prefs.edit().putBoolean(KEY_HIDE_HA_HEADER, value).apply()
+
     var screenBrightness: Int
         get() = prefs.getInt(KEY_SCREEN_BRIGHTNESS, 180)
         set(value) = prefs.edit().putInt(KEY_SCREEN_BRIGHTNESS, value.coerceIn(0, 255)).apply()
@@ -143,6 +147,7 @@ class KioskPreferences(context: Context) {
             put("keepScreenOn", keepScreenOn)
             put("autoReloadOnReconnect", autoReloadOnReconnect)
             put("autoReloadIdleMinutes", autoReloadIdleMinutes)
+            put("hideHaHeader", hideHaHeader)
             put("screenBrightness", screenBrightness.toString())
             put("screensaverBrightness", screensaverBrightness.toString())
             put("timeToScreensaverV2", timeToScreensaverSec.toString())
@@ -182,6 +187,7 @@ class KioskPreferences(context: Context) {
             "keepScreenOn" -> { keepScreenOn = parseBool(value); true }
             "autoReloadOnReconnect" -> { autoReloadOnReconnect = parseBool(value); true }
             "autoReloadIdleMinutes" -> { value.toIntOrNull()?.let { autoReloadIdleMinutes = it } != null }
+            "hideHaHeader" -> { hideHaHeader = parseBool(value); true }
             "screenBrightness" -> { value.toDoubleOrNull()?.toInt()?.let { screenBrightness = it } != null }
             "screensaverBrightness" -> { value.toDoubleOrNull()?.toInt()?.let { screensaverBrightness = it } != null }
             "timeToScreensaverV2", "timeToScreensaverSec" -> { value.toDoubleOrNull()?.toInt()?.let { timeToScreensaverSec = it } != null }
@@ -221,6 +227,7 @@ class KioskPreferences(context: Context) {
         private const val KEY_KEEP_SCREEN_ON = "keep_screen_on"
         private const val KEY_AUTO_RELOAD_RECONNECT = "auto_reload_reconnect"
         private const val KEY_AUTO_RELOAD_IDLE_MIN = "auto_reload_idle_min"
+        private const val KEY_HIDE_HA_HEADER = "hide_ha_header"
         private const val KEY_SCREEN_BRIGHTNESS = "screen_brightness"
         private const val KEY_SCREENSAVER_BRIGHTNESS = "screensaver_brightness"
         private const val KEY_TIME_TO_SCREENSAVER_SEC = "time_to_screensaver_sec"
