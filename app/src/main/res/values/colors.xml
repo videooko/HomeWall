@@ -1,0 +1,12 @@
+<resources>
+    <color name="hw_bg">#0F1419</color>
+    <color name="hw_surface">#182028</color>
+    <color name="hw_surface_alt">#222D38</color>
+    <color name="hw_accent">#29B6F6</color>
+    <color name="hw_accent_dark">#0288D1</color>
+    <color name="hw_text">#ECEFF1</color>
+    <color name="hw_text_dim">#90A4AE</color>
+    <color name="hw_danger">#EF5350</color>
+    <color name="hw_ok">#66BB6A</color>
+    <color name="ic_launcher_background">#0F1C2E</color>
+</resources>

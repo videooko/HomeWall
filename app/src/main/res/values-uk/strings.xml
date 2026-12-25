@@ -1,0 +1,77 @@
+<resources>
+    <string name="app_name">HomeWall</string>
+    <string name="settings_title">Налаштування HomeWall</string>
+    <string name="device_admin_desc">Дозволяє HomeWall дистанційно вимикати екран планшета через Home Assistant.</string>
+    <string name="notification_channel_name">Служба кіоску HomeWall</string>
+    <string name="notification_running">Сервер кіоску активний на порту %1$d</string>
+
+    <string name="welcome_title">Ласкаво просимо до HomeWall</string>
+    <string name="welcome_subtitle">Вкажіть адресу вашої панелі Home Assistant, щоб перетворити планшет на настінний кіоск.</string>
+    <string name="open_settings">Відкрити налаштування</string>
+    <string name="retry">Повторити</string>
+    <string name="error_load_title">Немає з’єднання з панеллю</string>
+    <string name="error_load_desc">Не вдалося відкрити %1$s. Перевірте Wi-Fi та адресу сервера. Працює автоперезавантаження.</string>
+    <string name="maintenance_title">Режим обслуговування</string>
+    <string name="maintenance_desc">Кіоск тимчасово призупинено з Home Assistant.</string>
+
+    <string name="pin_dialog_title">Введіть PIN-код</string>
+    <string name="pin_wrong">Невірний PIN-код</string>
+    <string name="cancel">Скасувати</string>
+    <string name="ok">ОК</string>
+    <string name="save_and_apply">Зберегти і застосувати</string>
+    <string name="saved_toast">Налаштування збережено</string>
+    <string name="exit_app">Вийти з HomeWall</string>
+
+    <string name="status_header">Стан пристрою</string>
+    <string name="status_web_admin">Веб-адмінка: http://%1$s:%2$d</string>
+    <string name="status_device_id">Device ID: %1$s</string>
+    <string name="status_sensors">Наближення: %1$s | Освітлення: %2$s</string>
+    <string name="yes">Є</string>
+    <string name="no">Немає</string>
+
+    <string name="section_dashboard">Панель керування</string>
+    <string name="hint_start_url">Стартовий URL (напр. http://192.168.1.10:8123)</string>
+    <string name="hint_device_name">Назва пристрою</string>
+    <string name="label_auto_reload_reconnect">Автооновлення при відновленні Wi-Fi</string>
+    <string name="hint_auto_reload_idle">Періодичне оновлення (хвилини, 0 = вимк.)</string>
+
+    <string name="section_kiosk">Кіоск і блокування</string>
+    <string name="label_kiosk_mode">Увімкнути режим кіоску (блокувати кнопку Назад)</string>
+    <string name="label_launch_on_boot">Запускати автоматично при ввімкненні планшета</string>
+    <string name="hint_kiosk_pin">PIN-код для налаштувань і виходу</string>
+
+    <string name="section_screen">Екран і заставка</string>
+    <string name="label_keep_screen_on">Тримати екран постійно увімкненим</string>
+    <string name="label_screensaver_clock">Показувати годинник на заставці (вимк. = чорний екран)</string>
+    <string name="hint_brightness">Яскравість екрана (0–255)</string>
+    <string name="hint_screensaver_brightness">Яскравість заставки (0–255)</string>
+    <string name="hint_screensaver_timeout">Секунди простою до заставки (0 = вимк.)</string>
+    <string name="hint_screen_off_timeout">Секунди простою до вимкнення екрана (0 = вимк.)</string>
+
+    <string name="section_motion">Рух і датчики</string>
+    <string name="label_motion_enabled">Детекція руху фронтальною камерою</string>
+    <string name="label_proximity_enabled">Вмикати екран датчиком наближення (якщо є)</string>
+    <string name="hint_motion_sensitivity">Чутливість руху (1–100)</string>
+    <string name="hint_motion_interval">Інтервал перевірки камери (мс, напр. 600)</string>
+
+    <string name="section_remote_admin">HTTP REST API та Веб-адмінка (сумісно з Fully Kiosk)</string>
+    <string name="label_remote_admin_enabled">Увімкнути HTTP-сервер для Home Assistant</string>
+    <string name="hint_remote_admin_port">Порт (за замовч. 2323)</string>
+    <string name="hint_remote_admin_password">Пароль адмінки / HA</string>
+
+    <string name="section_mqtt">MQTT Auto-Discovery (Home Assistant)</string>
+    <string name="label_mqtt_enabled">Увімкнути MQTT Auto-Discovery</string>
+    <string name="hint_mqtt_host">Хост / IP брокера</string>
+    <string name="hint_mqtt_port">Порт брокера (1883)</string>
+    <string name="hint_mqtt_username">Користувач (необов’язково)</string>
+    <string name="hint_mqtt_password">Пароль (необов’язково)</string>
+    <string name="hint_mqtt_base_topic">Базовий топік (за замовч. homewall)</string>
+
+    <string name="section_permissions">Дозволи та системні помічники</string>
+    <string name="btn_perm_camera">Надати дозвіл на камеру</string>
+    <string name="btn_perm_write_settings">Дозволити зміну яскравості системи</string>
+    <string name="btn_perm_battery">Ігнорувати оптимізацію батареї</string>
+    <string name="btn_perm_admin">Увімкнути адміністратор пристрою (вимк. екран)</string>
+    <string name="btn_home_launcher">Зробити головним екраном (Launcher)</string>
+    <string name="gesture_hint">Підказка: свайп зліва або 7 тапів у лівий верхній кут відкривають налаштування.</string>
+</resources>

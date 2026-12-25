@@ -1,0 +1,17 @@
+<resources>
+    <style name="Theme.HomeWall" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/hw_accent</item>
+        <item name="colorPrimaryVariant">@color/hw_accent_dark</item>
+        <item name="colorOnPrimary">@color/hw_bg</item>
+        <item name="colorSecondary">@color/hw_accent</item>
+        <item name="android:colorBackground">@color/hw_bg</item>
+        <item name="android:windowBackground">@color/hw_bg</item>
+        <item name="android:statusBarColor">@color/hw_bg</item>
+        <item name="android:navigationBarColor">@color/hw_bg</item>
+    </style>
+
+    <style name="Theme.HomeWall.Fullscreen" parent="Theme.HomeWall">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+</resources>

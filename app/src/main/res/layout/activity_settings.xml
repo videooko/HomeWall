@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/hw_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_title"
+            android:textColor="@color/hw_text"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/gesture_hint"
+            android:textColor="@color/hw_text_dim"
+            android:textSize="13sp" />
+
+        <!-- Status card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@color/hw_surface"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/status_header"
+                android:textColor="@color/hw_accent"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStatusWebAdmin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/hw_text"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvStatusDeviceId"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/hw_text_dim"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvStatusSensors"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/hw_text_dim"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Dashboard -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@color/hw_surface"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/section_dashboard"
+                android:textColor="@color/hw_accent"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etStartUrl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="@string/hint_start_url"
+                android:inputType="textUri"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+
+            <EditText
+                android:id="@+id/etDeviceName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="@string/hint_device_name"
+                android:inputType="text"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+
+            <CheckBox
+                android:id="@+id/cbAutoReloadReconnect"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/label_auto_reload_reconnect"
+                android:textColor="@color/hw_text" />
+
+            <EditText
+                android:id="@+id/etAutoReloadIdleMin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_auto_reload_idle"
+                android:inputType="number"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+        </LinearLayout>
+
+        <!-- Kiosk & Lock -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@color/hw_surface"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/section_kiosk"
+                android:textColor="@color/hw_accent"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cbKioskMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/label_kiosk_mode"
+                android:textColor="@color/hw_text" />
+
+            <CheckBox
+                android:id="@+id/cbLaunchOnBoot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/label_launch_on_boot"
+                android:textColor="@color/hw_text" />
+
+            <EditText
+                android:id="@+id/etKioskPin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_kiosk_pin"
+                android:inputType="numberPassword"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+        </LinearLayout>
+
+        <!-- Screen & Screensaver -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@color/hw_surface"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/section_screen"
+                android:textColor="@color/hw_accent"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cbKeepScreenOn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/label_keep_screen_on"
+                android:textColor="@color/hw_text" />
+
+            <CheckBox
+                android:id="@+id/cbScreensaverClock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/label_screensaver_clock"
+                android:textColor="@color/hw_text" />
+
+            <EditText
+                android:id="@+id/etBrightness"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_brightness"
+                android:inputType="number"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+
+            <EditText
+                android:id="@+id/etScreensaverBrightness"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_screensaver_brightness"
+                android:inputType="number"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+
+            <EditText
+                android:id="@+id/etScreensaverTimeout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_screensaver_timeout"
+                android:inputType="number"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+
+            <EditText
+                android:id="@+id/etScreenOffTimeout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_screen_off_timeout"
+                android:inputType="number"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+        </LinearLayout>
+
+        <!-- Motion & Sensors -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@color/hw_surface"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/section_motion"
+                android:textColor="@color/hw_accent"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cbMotionEnabled"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/label_motion_enabled"
+                android:textColor="@color/hw_text" />
+
+            <CheckBox
+                android:id="@+id/cbProximityEnabled"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/label_proximity_enabled"
+                android:textColor="@color/hw_text" />
+
+            <EditText
+                android:id="@+id/etMotionSensitivity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_motion_sensitivity"
+                android:inputType="number"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+
+            <EditText
+                android:id="@+id/etMotionInterval"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_motion_interval"
+                android:inputType="number"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+        </LinearLayout>
+
+        <!-- Remote Admin HTTP -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@color/hw_surface"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/section_remote_admin"
+                android:textColor="@color/hw_accent"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cbRemoteAdminEnabled"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/label_remote_admin_enabled"
+                android:textColor="@color/hw_text" />
+
+            <EditText
+                android:id="@+id/etRemoteAdminPort"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_remote_admin_port"
+                android:inputType="number"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+
+            <EditText
+                android:id="@+id/etRemoteAdminPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_remote_admin_password"
+                android:inputType="textPassword"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+        </LinearLayout>
+
+        <!-- MQTT -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@color/hw_surface"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/section_mqtt"
+                android:textColor="@color/hw_accent"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cbMqttEnabled"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/label_mqtt_enabled"
+                android:textColor="@color/hw_text" />
+
+            <EditText
+                android:id="@+id/etMqttHost"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_mqtt_host"
+                android:inputType="textUri"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+
+            <EditText
+                android:id="@+id/etMqttPort"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_mqtt_port"
+                android:inputType="number"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+
+            <EditText
+                android:id="@+id/etMqttUsername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_mqtt_username"
+                android:inputType="text"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+
+            <EditText
+                android:id="@+id/etMqttPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_mqtt_password"
+                android:inputType="textPassword"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+
+            <EditText
+                android:id="@+id/etMqttBaseTopic"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_mqtt_base_topic"
+                android:inputType="text"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+        </LinearLayout>
+
+        <!-- Permissions & System Helpers -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@color/hw_surface"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/section_permissions"
+                android:textColor="@color/hw_accent"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnPermCamera"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/btn_perm_camera"
+                android:textColor="@color/hw_text" />
+
+            <Button
+                android:id="@+id/btnPermWriteSettings"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_perm_write_settings"
+                android:textColor="@color/hw_text" />
+
+            <Button
+                android:id="@+id/btnPermBattery"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_perm_battery"
+                android:textColor="@color/hw_text" />
+
+            <Button
+                android:id="@+id/btnPermAdmin"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_perm_admin"
+                android:textColor="@color/hw_text" />
+
+            <Button
+                android:id="@+id/btnHomeLauncher"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_home_launcher"
+                android:textColor="@color/hw_text" />
+        </LinearLayout>
+
+        <!-- Actions -->
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="@color/hw_accent"
+            android:text="@string/save_and_apply"
+            android:textColor="@color/hw_bg"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnExitApp"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"
+            android:text="@string/exit_app"
+            android:textColor="@color/hw_danger" />
+
+    </LinearLayout>
+</ScrollView>

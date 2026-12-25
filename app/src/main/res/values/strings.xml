@@ -1,0 +1,77 @@
+<resources>
+    <string name="app_name">HomeWall</string>
+    <string name="settings_title">HomeWall Settings</string>
+    <string name="device_admin_desc">Allows HomeWall to turn the tablet screen off remotely via Home Assistant.</string>
+    <string name="notification_channel_name">HomeWall Kiosk Service</string>
+    <string name="notification_running">Kiosk server active on port %1$d</string>
+
+    <string name="welcome_title">Welcome to HomeWall</string>
+    <string name="welcome_subtitle">Configure your Home Assistant dashboard URL to turn this tablet into a dedicated wall panel.</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="retry">Retry</string>
+    <string name="error_load_title">Dashboard unreachable</string>
+    <string name="error_load_desc">Could not load %1$s. Check Wi-Fi and server address. Auto-retry is active.</string>
+    <string name="maintenance_title">Maintenance Mode</string>
+    <string name="maintenance_desc">Kiosk is temporarily paused by Home Assistant.</string>
+
+    <string name="pin_dialog_title">Enter PIN</string>
+    <string name="pin_wrong">Incorrect PIN</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="save_and_apply">Save &amp; Apply</string>
+    <string name="saved_toast">Settings saved</string>
+    <string name="exit_app">Exit HomeWall</string>
+
+    <string name="status_header">Device Status</string>
+    <string name="status_web_admin">Web Admin: http://%1$s:%2$d</string>
+    <string name="status_device_id">Device ID: %1$s</string>
+    <string name="status_sensors">Proximity: %1$s | Light: %2$s</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+
+    <string name="section_dashboard">Dashboard</string>
+    <string name="hint_start_url">Start URL (e.g. http://192.168.1.10:8123)</string>
+    <string name="hint_device_name">Device Name</string>
+    <string name="label_auto_reload_reconnect">Auto-reload on network reconnect</string>
+    <string name="hint_auto_reload_idle">Auto-reload idle interval (minutes, 0 = off)</string>
+
+    <string name="section_kiosk">Kiosk &amp; Lock</string>
+    <string name="label_kiosk_mode">Enable Kiosk Lockdown (block back button)</string>
+    <string name="label_launch_on_boot">Launch automatically on boot</string>
+    <string name="hint_kiosk_pin">Settings / Exit PIN</string>
+
+    <string name="section_screen">Screen &amp; Screensaver</string>
+    <string name="label_keep_screen_on">Keep screen awake continuously</string>
+    <string name="label_screensaver_clock">Show clock on screensaver (off = pure black)</string>
+    <string name="hint_brightness">Screen brightness (0–255)</string>
+    <string name="hint_screensaver_brightness">Screensaver brightness (0–255)</string>
+    <string name="hint_screensaver_timeout">Idle seconds before screensaver (0 = off)</string>
+    <string name="hint_screen_off_timeout">Idle seconds before screen off (0 = off)</string>
+
+    <string name="section_motion">Motion &amp; Sensors</string>
+    <string name="label_motion_enabled">Front camera motion detection (wake screen)</string>
+    <string name="label_proximity_enabled">Wake screen with proximity sensor (if present)</string>
+    <string name="hint_motion_sensitivity">Motion sensitivity (1–100)</string>
+    <string name="hint_motion_interval">Camera scan interval (ms, e.g. 600)</string>
+
+    <string name="section_remote_admin">HTTP REST API &amp; Web Admin (Fully Kiosk compatible)</string>
+    <string name="label_remote_admin_enabled">Enable HTTP server for Home Assistant &amp; Web UI</string>
+    <string name="hint_remote_admin_port">Port (default 2323)</string>
+    <string name="hint_remote_admin_password">Admin / HA Password</string>
+
+    <string name="section_mqtt">MQTT Auto-Discovery (Home Assistant)</string>
+    <string name="label_mqtt_enabled">Enable MQTT Auto-Discovery</string>
+    <string name="hint_mqtt_host">Broker Host / IP</string>
+    <string name="hint_mqtt_port">Broker Port (1883)</string>
+    <string name="hint_mqtt_username">Username (optional)</string>
+    <string name="hint_mqtt_password">Password (optional)</string>
+    <string name="hint_mqtt_base_topic">Base Topic (default homewall)</string>
+
+    <string name="section_permissions">Permissions &amp; System Helpers</string>
+    <string name="btn_perm_camera">Grant Camera Permission</string>
+    <string name="btn_perm_write_settings">Allow Modify System Settings</string>
+    <string name="btn_perm_battery">Ignore Battery Optimization</string>
+    <string name="btn_perm_admin">Enable Device Admin (Screen Off)</string>
+    <string name="btn_home_launcher">Set as Default Home Launcher</string>
+    <string name="gesture_hint">Tip: Swipe from left edge or tap top-left corner 7 times to open Settings.</string>
+</resources>
