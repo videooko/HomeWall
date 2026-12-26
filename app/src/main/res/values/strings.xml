@@ -35,6 +35,7 @@
     <string name="label_auto_reload_reconnect">Auto-reload on network reconnect</string>
     <string name="label_hide_ha_header">Hide Home Assistant header &amp; sidebar (no HACS needed)</string>
     <string name="label_show_battery_overlay">Show battery indicator in top-right corner</string>
+    <string name="hint_battery_overlay_size">Battery badge text size (sp, 12–32)</string>
     <string name="hint_auto_reload_idle">Auto-reload idle interval (minutes, 0 = off)</string>
 
     <string name="section_kiosk">Kiosk &amp; Lock</string>

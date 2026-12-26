@@ -64,6 +64,7 @@ class SettingsActivity : AppCompatActivity() {
         binding.cbAutoReloadReconnect.isChecked = prefs.autoReloadOnReconnect
         binding.cbHideHaHeader.isChecked = prefs.hideHaHeader
         binding.cbShowBatteryOverlay.isChecked = prefs.showBatteryOverlay
+        binding.etBatteryOverlaySize.setText(prefs.batteryOverlaySizeSp.toString())
         binding.etAutoReloadIdleMin.setText(prefs.autoReloadIdleMinutes.toString())
 
         binding.cbKioskMode.isChecked = prefs.kioskMode
@@ -101,6 +102,7 @@ class SettingsActivity : AppCompatActivity() {
         prefs.autoReloadOnReconnect = binding.cbAutoReloadReconnect.isChecked
         prefs.hideHaHeader = binding.cbHideHaHeader.isChecked
         prefs.showBatteryOverlay = binding.cbShowBatteryOverlay.isChecked
+        prefs.batteryOverlaySizeSp = binding.etBatteryOverlaySize.text.toString().toIntOrNull() ?: 18
         prefs.autoReloadIdleMinutes = binding.etAutoReloadIdleMin.text.toString().toIntOrNull() ?: 0
 
         prefs.kioskMode = binding.cbKioskMode.isChecked

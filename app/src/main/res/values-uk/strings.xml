@@ -35,6 +35,7 @@
     <string name="label_auto_reload_reconnect">Автооновлення при відновленні Wi-Fi</string>
     <string name="label_hide_ha_header">Приховувати шапку і бокове меню Home Assistant (без HACS)</string>
     <string name="label_show_battery_overlay">Показувати заряд батареї у правому верхньому куті</string>
+    <string name="hint_battery_overlay_size">Розмір шрифту індикатора батареї (sp, 12–32)</string>
     <string name="hint_auto_reload_idle">Періодичне оновлення (хвилини, 0 = вимк.)</string>
 
     <string name="section_kiosk">Кіоск і блокування</string>

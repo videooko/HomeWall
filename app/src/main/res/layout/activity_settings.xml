@@ -129,6 +129,15 @@
                 android:textColor="@color/hw_text" />
 
             <EditText
+                android:id="@+id/etBatteryOverlaySize"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_battery_overlay_size"
+                android:inputType="number"
+                android:textColor="@color/hw_text"
+                android:textColorHint="@color/hw_text_dim" />
+
+            <EditText
                 android:id="@+id/etAutoReloadIdleMin"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

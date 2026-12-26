@@ -19,6 +19,8 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.text.InputType
+import android.util.TypedValue
+import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowInsets
@@ -32,6 +34,7 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
@@ -565,11 +568,26 @@ class MainActivity : AppCompatActivity(), KioskBus.UiActions {
         }
         val level = KioskState.batteryLevel
         val plugged = KioskState.batteryPlugged
-        binding.tvBatteryBadge.text = if (plugged) "⚡ $level%" else "$level%"
+        val gravity = when (prefs.batteryOverlayPosition) {
+            "top_center" -> Gravity.TOP or Gravity.CENTER_HORIZONTAL
+            "bottom_right" -> Gravity.BOTTOM or Gravity.END
+            "bottom_left" -> Gravity.BOTTOM or Gravity.START
+            else -> Gravity.TOP or Gravity.END
+        }
+        val lp = binding.tvBatteryBadge.layoutParams as? FrameLayout.LayoutParams
+        if (lp != null && lp.gravity != gravity) {
+            lp.gravity = gravity
+            binding.tvBatteryBadge.layoutParams = lp
+        }
+        binding.tvBatteryBadge.setTextSize(
+            TypedValue.COMPLEX_UNIT_SP,
+            prefs.batteryOverlaySizeSp.toFloat()
+        )
+        binding.tvBatteryBadge.text = if (plugged) "⚡$level%" else "$level%"
         val color = when {
-            plugged || level > 40 -> 0xFF66BB6A.toInt()
-            level > 20 -> 0xFFFFA726.toInt()
-            else -> 0xFFEF5350.toInt()
+            plugged || level > 40 -> 0xFF69F0AE.toInt()
+            level > 20 -> 0xFFFFB74D.toInt()
+            else -> 0xFFFF5252.toInt()
         }
         binding.tvBatteryBadge.setTextColor(color)
         binding.tvBatteryBadge.visibility = View.VISIBLE

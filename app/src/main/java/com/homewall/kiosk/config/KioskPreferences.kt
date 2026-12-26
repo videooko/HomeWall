@@ -60,6 +60,20 @@ class KioskPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_SHOW_BATTERY_OVERLAY, true)
         set(value) = prefs.edit().putBoolean(KEY_SHOW_BATTERY_OVERLAY, value).apply()
 
+    var batteryOverlaySizeSp: Int
+        get() = prefs.getInt(KEY_BATTERY_OVERLAY_SIZE_SP, 16)
+        set(value) = prefs.edit().putInt(KEY_BATTERY_OVERLAY_SIZE_SP, value.coerceIn(12, 32)).apply()
+
+    var batteryOverlayPosition: String
+        get() = prefs.getString(KEY_BATTERY_OVERLAY_POS, "top_right") ?: "top_right"
+        set(value) {
+            val valid = when (value) {
+                "top_right", "top_center", "bottom_right", "bottom_left" -> value
+                else -> "top_right"
+            }
+            prefs.edit().putString(KEY_BATTERY_OVERLAY_POS, valid).apply()
+        }
+
     var screenBrightness: Int
         get() = prefs.getInt(KEY_SCREEN_BRIGHTNESS, 180)
         set(value) = prefs.edit().putInt(KEY_SCREEN_BRIGHTNESS, value.coerceIn(0, 255)).apply()
@@ -153,6 +167,8 @@ class KioskPreferences(context: Context) {
             put("autoReloadIdleMinutes", autoReloadIdleMinutes)
             put("hideHaHeader", hideHaHeader)
             put("showBatteryOverlay", showBatteryOverlay)
+            put("batteryOverlaySizeSp", batteryOverlaySizeSp.toString())
+            put("batteryOverlayPosition", batteryOverlayPosition)
             put("screenBrightness", screenBrightness.toString())
             put("screensaverBrightness", screensaverBrightness.toString())
             put("timeToScreensaverV2", timeToScreensaverSec.toString())
@@ -194,6 +210,8 @@ class KioskPreferences(context: Context) {
             "autoReloadIdleMinutes" -> { value.toIntOrNull()?.let { autoReloadIdleMinutes = it } != null }
             "hideHaHeader" -> { hideHaHeader = parseBool(value); true }
             "showBatteryOverlay" -> { showBatteryOverlay = parseBool(value); true }
+            "batteryOverlaySizeSp" -> { value.toIntOrNull()?.let { batteryOverlaySizeSp = it } != null }
+            "batteryOverlayPosition" -> { batteryOverlayPosition = value; true }
             "screenBrightness" -> { value.toDoubleOrNull()?.toInt()?.let { screenBrightness = it } != null }
             "screensaverBrightness" -> { value.toDoubleOrNull()?.toInt()?.let { screensaverBrightness = it } != null }
             "timeToScreensaverV2", "timeToScreensaverSec" -> { value.toDoubleOrNull()?.toInt()?.let { timeToScreensaverSec = it } != null }
@@ -235,6 +253,8 @@ class KioskPreferences(context: Context) {
         private const val KEY_AUTO_RELOAD_IDLE_MIN = "auto_reload_idle_min"
         private const val KEY_HIDE_HA_HEADER = "hide_ha_header"
         private const val KEY_SHOW_BATTERY_OVERLAY = "show_battery_overlay"
+        private const val KEY_BATTERY_OVERLAY_SIZE_SP = "battery_overlay_size_sp"
+        private const val KEY_BATTERY_OVERLAY_POS = "battery_overlay_pos"
         private const val KEY_SCREEN_BRIGHTNESS = "screen_brightness"
         private const val KEY_SCREENSAVER_BRIGHTNESS = "screensaver_brightness"
         private const val KEY_TIME_TO_SCREENSAVER_SEC = "time_to_screensaver_sec"

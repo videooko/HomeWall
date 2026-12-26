@@ -135,6 +135,8 @@ object WebAdminHtml {
       <label>MQTT Password<input id="f_mqttBrokerPassword" type="password" placeholder="(unchanged)"></label>
       <label>MQTT Base Topic<input id="f_mqttBaseTopic" type="text"></label>
       <label>New Admin Password<input id="f_remoteAdminPassword" type="password" placeholder="(unchanged)"></label>
+      <label>Battery Badge Size (sp)<input id="f_batteryOverlaySizeSp" type="number" min="12" max="32"></label>
+      <label>Battery Badge Position<select id="f_batteryOverlayPosition" style="background:var(--alt);color:var(--text);border:1px solid #30404e;border-radius:8px;padding:8px 10px;font-size:13px;"><option value="top_right">Top Right</option><option value="top_center">Top Center</option><option value="bottom_right">Bottom Right</option><option value="bottom_left">Bottom Left</option></select></label>
     </div>
     <div class="row">
       <label class="chk"><input id="c_kioskMode" type="checkbox"> Kiosk Mode Lock</label>
@@ -156,7 +158,7 @@ object WebAdminHtml {
 <div id="toast"></div>
 <script>
 let pwd = localStorage.getItem('hw_pwd') || '';
-const textFields = ['startURL','deviceName','screenBrightness','screensaverBrightness','timeToScreensaverV2','timeToScreenOffV2','motionSensitivity','motionIntervalMs','mqttBrokerUrl','mqttBrokerPort','mqttBrokerUsername','mqttBaseTopic'];
+const textFields = ['startURL','deviceName','screenBrightness','screensaverBrightness','timeToScreensaverV2','timeToScreenOffV2','motionSensitivity','motionIntervalMs','mqttBrokerUrl','mqttBrokerPort','mqttBrokerUsername','mqttBaseTopic','batteryOverlaySizeSp','batteryOverlayPosition'];
 const boolFields = ['kioskMode','keepScreenOn','screensaverShowClock','motionDetection','proximityWakeEnabled','autoReloadOnReconnect','hideHaHeader','showBatteryOverlay','mqttEnabled'];
 
 function toast(msg) {
