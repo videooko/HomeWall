@@ -5,6 +5,7 @@ import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.MediaPlayer
 import android.os.Bundle
+import android.os.PowerManager
 import android.speech.tts.TextToSpeech
 import android.util.Log
 import java.util.Locale
@@ -14,10 +15,20 @@ class AudioTtsController(context: Context) : TextToSpeech.OnInitListener {
 
     private val appContext = context.applicationContext
     private val audioManager = appContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+    private val powerManager = appContext.getSystemService(Context.POWER_SERVICE) as PowerManager
     private var tts: TextToSpeech? = TextToSpeech(appContext, this)
     @Volatile private var ttsReady = false
     @Volatile private var currentLocaleTag: String = ""
     private var mediaPlayer: MediaPlayer? = null
+
+    private fun acquireShortWakeLock() {
+        try {
+            val wl = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "HomeWall:AudioWakeLock")
+            wl.acquire(12_000L)
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed acquiring audio wake lock", e)
+        }
+    }
 
     override fun onInit(status: Int) {
         ttsReady = status == TextToSpeech.SUCCESS
@@ -96,6 +107,7 @@ class AudioTtsController(context: Context) : TextToSpeech.OnInitListener {
                 putInt(TextToSpeech.Engine.KEY_PARAM_STREAM, AudioManager.STREAM_MUSIC)
                 putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1.0f)
             }
+            acquireShortWakeLock()
             val rc = engine.speak(text, mode, params, UUID.randomUUID().toString())
             Log.i(TAG, "TTS speak(text=\"$text\", locale=${actual.toLanguageTag()}, queue=$queue) -> rc=$rc")
             if (rc == TextToSpeech.SUCCESS) {
@@ -119,6 +131,7 @@ class AudioTtsController(context: Context) : TextToSpeech.OnInitListener {
     fun playSound(url: String, stream: Int? = null) {
         stopSound()
         if (url.isBlank()) return
+        acquireShortWakeLock()
         try {
             val streamType = stream ?: AudioManager.STREAM_MUSIC
             mediaPlayer = MediaPlayer().apply {

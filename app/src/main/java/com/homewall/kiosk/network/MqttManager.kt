@@ -72,6 +72,7 @@ class MqttManager(
                 isCleanSession = true
                 connectionTimeout = 10
                 keepAliveInterval = 30
+                maxInflight = 100
                 setWill(statusTopic, "offline".toByteArray(StandardCharsets.UTF_8), 1, true)
                 if (prefs.mqttUsername.isNotBlank()) {
                     userName = prefs.mqttUsername
