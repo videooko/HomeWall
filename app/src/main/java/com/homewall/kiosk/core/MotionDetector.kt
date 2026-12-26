@@ -202,6 +202,12 @@ class MotionDetector(
             KioskState.lastCamshotJpeg = encodeYuvToJpeg(image)
         }
 
+        // Ignore transient illumination shifts caused by our own screen turning off/dimming
+        if (now < KioskState.motionSuppressUntilMs) {
+            analyzer.reset()
+            return
+        }
+
         if (analyzer.analyze(yBytes, sensitivity)) {
             KioskState.lastMotionTimestamp = now
             KioskState.motionActive = true

@@ -348,6 +348,7 @@ class MainActivity : AppCompatActivity(), KioskBus.UiActions {
     }
 
     private fun setWindowBrightness(level0To255: Int) {
+        KioskState.suppressMotionFor(2500L)
         val lp = window.attributes
         lp.screenBrightness = (level0To255.coerceIn(0, 255) / 255f).coerceAtLeast(0.01f)
         window.attributes = lp
@@ -475,6 +476,7 @@ class MainActivity : AppCompatActivity(), KioskBus.UiActions {
 
     override fun screenOff() {
         handler.post {
+            KioskState.suppressMotionFor(5000L)
             KioskState.screenOn = false
             KioskState.isInScreensaver = false
             window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -487,6 +489,7 @@ class MainActivity : AppCompatActivity(), KioskBus.UiActions {
 
     override fun startScreensaver() {
         handler.post {
+            KioskState.suppressMotionFor(5000L)
             KioskState.isInScreensaver = true
             binding.screensaverClockContainer.visibility =
                 if (prefs.screensaverShowClock) View.VISIBLE else View.GONE

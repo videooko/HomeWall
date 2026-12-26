@@ -52,4 +52,19 @@ class FrameDiffAnalyzerTest {
         assertFalse(analyzer.analyze(ByteArray(512) { 50 }, sensitivity = 80))
         assertFalse(analyzer.analyze(ByteArray(1024) { 200.toByte() }, sensitivity = 80))
     }
+
+    @Test
+    fun resetClearsBaselineAfterLightingChange() {
+        val analyzer = FrameDiffAnalyzer()
+        val brightScreen = ByteArray(1024) { 200.toByte() }
+        val darkRoom = ByteArray(1024) { 20 }
+        val personWalksBy = ByteArray(1024) { 120 }
+
+        assertFalse(analyzer.analyze(brightScreen, sensitivity = 70))
+        // Simulate screen turning off: reset clears bright baseline
+        analyzer.reset()
+        assertFalse(analyzer.analyze(darkRoom, sensitivity = 70))
+        // Real motion after new baseline should still trigger
+        assertTrue(analyzer.analyze(personWalksBy, sensitivity = 70))
+    }
 }

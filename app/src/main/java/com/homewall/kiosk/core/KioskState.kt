@@ -12,6 +12,7 @@ object KioskState {
     @Volatile var foregroundApp: String = "com.homewall.kiosk"
     @Volatile var lastMotionTimestamp: Long = 0L
     @Volatile var motionActive: Boolean = false
+    @Volatile var motionSuppressUntilMs: Long = 0L
     @Volatile var lastInteractionTimestamp: Long = System.currentTimeMillis()
     @Volatile var batteryLevel: Int = 100
     @Volatile var batteryPlugged: Boolean = false
@@ -26,5 +27,12 @@ object KioskState {
 
     fun touch() {
         lastInteractionTimestamp = System.currentTimeMillis()
+    }
+
+    fun suppressMotionFor(durationMs: Long) {
+        val until = System.currentTimeMillis() + durationMs.coerceAtLeast(0L)
+        if (until > motionSuppressUntilMs) {
+            motionSuppressUntilMs = until
+        }
     }
 }
